@@ -137,7 +137,7 @@ private struct AgentCredentialVault {
       throw HubError("This source file isn't in the checkout.")
     }
     let cache = folder.appendingPathComponent(entry.sha + ".blob")
-    if let data = try? Data(contentsOf: cache), HubDraft.blobID(data) == entry.sha,
+    if let data = try? Data(contentsOf: cache), HubDraft.matchesBlob(data, id: entry.sha),
       let text = String(data: data, encoding: .utf8)
     {
       return text

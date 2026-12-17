@@ -204,17 +204,23 @@ struct HubDraft: Codable, Equatable {
       throw HubError(
         "Choose an editable project file up to 128 KB. Finish any pending publication first.")
     }
-    if let file = files.first(where: { $0.path == path }), Self.blobID(Data(text.utf8)) == file.sha
+    if let file = files.first(where: { $0.path == path }), Self.matchesBlob(Data(text.utf8), id: file.sha)
     {
       edits[path] = nil
     } else {
       edits[path] = text
     }
   }
-  static func blobID(_ data: Data) -> String {
-    Insecure.SHA1.hash(data: Data("blob \(data.count)\0".utf8) + data).map {
-      String(format: "%02x", $0)
-    }.joined()
+  // Git hashes the full object, including the type, byte count and NUL terminator.
+  static func matchesBlob(_ data: Data, id: String) -> Bool {
+    let object = Data("blob \(data.count)\0".utf8) + data
+    let digest: Data
+    switch id.utf8.count {
+    case 40: digest = Data(Insecure.SHA1.hash(data: object))
+    case 64: digest = Data(SHA256.hash(data: object))
+    default: return false
+    }
+    return digest.map { String(format: "%02x", $0) }.joined() == id
   }
   var review: String {
     edits.keys.sorted().map { "\($0)\n\n" + (edits[$0] ?? "") }.joined(separator: "\n\n———\n\n")
@@ -278,7 +284,7 @@ struct HubReview {
     let blob: Blob = try await get("git/blobs/" + file.sha)
     guard blob.encoding == "base64", blob.sha == file.sha,
       let bytes = Data(base64Encoded: blob.content, options: .ignoreUnknownCharacters),
-      HubDraft.blobID(bytes) == file.sha, let text = String(data: bytes, encoding: .utf8)
+      HubDraft.matchesBlob(bytes, id: file.sha), let text = String(data: bytes, encoding: .utf8)
     else { throw HubError("The file failed Git verification.") }
     return text
   }

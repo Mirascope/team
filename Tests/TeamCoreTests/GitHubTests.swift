@@ -77,8 +77,14 @@ final class GitHubTests: XCTestCase {
 
   @MainActor func testPinnedBlobAndStage() async throws {
     let source = Data("hello\n".utf8)
-    let sha = HubDraft.blobID(source)
-    XCTAssertEqual(sha, "ce013625030ba8dba906f756967f9e9ca394464a")
+    // Independent git hash-object fixtures for the same six bytes.
+    let sha = "2cf8d83d9ee29543b34a87727421fdecb7e3f3a183d337639025de576db9ebb4"
+    let legacy = "ce013625030ba8dba906f756967f9e9ca394464a"
+    XCTAssertTrue(HubDraft.matchesBlob(source, id: legacy))
+    XCTAssertTrue(HubDraft.matchesBlob(source, id: sha))
+    XCTAssertFalse(HubDraft.matchesBlob(Data(), id: legacy))
+    XCTAssertFalse(HubDraft.matchesBlob(source, id: String(sha.prefix(32))))
+    XCTAssertFalse(HubDraft.matchesBlob(source, id: String(sha.prefix(40))))
     var body = source
     let hub = MiraHub(
       http: HubHTTP { req in
