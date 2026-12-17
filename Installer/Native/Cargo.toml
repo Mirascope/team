@@ -1,0 +1,18 @@
+[package]
+name = "team_install"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+apple-codesign-quick = "=0.1.0"
+idevice = { version = "=0.1.68", default-features = false, features = ["ring", "tcp", "remote_pairing", "tunnel_tcp_stack", "rsd", "installation_proxy", "afc", "core_device_proxy", "usbmuxd", "mdns", "misagent"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "macros"] }
+boringtun = { version = "=0.7.1", default-features = false }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+plist = "1"
+anyhow = "1"
+zeroize = "1"

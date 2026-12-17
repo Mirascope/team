@@ -1,0 +1,8 @@
+{
+  "version":1,
+  "widths":{"split":560,"sidebar":302,"reading":740,"menu":286,"bubble":480,"wordmark":166,"coverHeight":678,"meadowAspect":1.5},
+  "spacing":{"portraitHeader":20,"threadAvatar":52,"foldedAvatarLift":12,"gutter":20,"row":12,"stack":8,"target":44,"radius":22},
+  "ink":{"violet":"5652CD","graphite":"302D49","paper":"F7F7F7","lavender":"ECE8FF","mint":"DDEFE3","apricot":"FFE4D1","surface":"FFFFFF","sent":"5854D8","sky":"FFF5E7"},
+  "night":{"violet":"C0BAFF","graphite":"F2F0FA","paper":"191922","lavender":"393555","mint":"27423F","apricot":"50382F","surface":"31313E","sent":"5752CE","sky":"161932"},
+  "interactions":{"tabs":["home","chat","agent"],"submit":"trim","menuAnchor":"topTrailing","bubbleFraction":0.76,"agentSession":"main","maximumCharacters":8000}
+}

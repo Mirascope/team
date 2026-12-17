@@ -1,0 +1,21 @@
+[
+ [{"type":"menu"},{"overlay":"none","actions":["signIn"]}],
+ [{"type":"tab","value":"agent"},{"tab":"home","session":null}],
+ [{"type":"tab","value":"chat"},{"tab":"home","actions":["signIn"]}],
+ [{"type":"authenticated"},{"signedIn":true}],
+ [{"type":"tab","value":"chat"},{"tab":"chat"}],
+ [{"type":"compose"},{"overlay":"compose"}],
+ [{"type":"open","value":"test-chat"},{"room":"test-chat","overlay":"none"}],
+ [{"type":"tab","value":"agent"},{"tab":"agent","session":"main"}],
+ [{"type":"compose"},{"overlay":"none","session":"main"}],
+ [{"type":"tab","value":"chat"},{"room":"test-chat"}],
+ [{"type":"layout","value":"drawer"},{"layout":"drawer","drawerOpen":false,"room":"test-chat"}],
+ [{"type":"showList"},{"drawerOpen":true,"room":"test-chat"}],
+ [{"type":"hideList"},{"drawerOpen":false,"room":"test-chat"}],
+ [{"type":"layout","value":"columns"},{"layout":"columns","room":"test-chat"}],
+ [{"type":"layout","value":"stack"},{"layout":"stack","room":"test-chat"}],
+ [{"type":"back"},{"room":null}],
+ [{"type":"menu"},{"overlay":"menu"}],
+ [{"type":"profile"},{"overlay":"profile"}],
+ [{"type":"signOut"},{"tab":"home","signedIn":false,"room":null}]
+]

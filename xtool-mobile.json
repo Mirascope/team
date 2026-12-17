@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "Team",
+  "bundleIdentifier": "com.mirascope.team.experiment",
+  "deploymentTarget": "17.0",
+  "executableTarget": "Team",
+  "frameworks": ["SwiftUI", "UIKit", "Foundation", "CoreText", "Security", "CryptoKit", "JavaScriptCore","AuthenticationServices", "Network", "UniformTypeIdentifiers", "QuickLook"],
+  "targets": [{"name": "Team", "sources": ["Team"], "parseAsLibrary": true}],
+  "shortVersion": "0.1.0",
+  "buildVersion": "1"
+}
